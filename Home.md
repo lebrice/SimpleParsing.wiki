@@ -8,7 +8,11 @@ Do you ever find youself stuck with an endless list of command-line arguments, s
 
 When applied to a dataclass, this enables creating an instance of that class and populating the attributes automatically from the command-line arguments.
 
-## Basic Example: Parsing arguments
+# Table of Contents
+1. [Basic Example](##basic-example)
+2. [ML Example](#ml-example)
+
+## Basic Example: Parsing arguments <a name="basic-example"></a>
 Suppose you have the following script "example.py"
 ```python
 import argparse
@@ -86,7 +90,7 @@ OtherOptions(different_param=0.24)
 ```
 
 
-## Use-Case Example: ML Scripts
+## Use-Case Example: ML Scripts <a name="ml-example"></a>
 Let's look at a great use-case for `simple-parsing`: ugly ML code:
 ### Before:
 ```python
