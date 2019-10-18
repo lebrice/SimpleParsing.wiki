@@ -53,7 +53,7 @@ print(other_options)
 
 ```
 
-This script is called just like any other argparse script:
+This script is called just like any other argparse script, and the values are stored inside the objects:
 ```console
 >>> python example.py --foo 123 --bar 2 --different_param 0.24
 Options(foo=123, bar=2, log_dir='/logs')
