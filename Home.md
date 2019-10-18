@@ -9,11 +9,12 @@ Do you ever find youself stuck with an endless list of command-line arguments, s
 When applied to a dataclass, this enables creating an instance of that class and populating the attributes automatically from the command-line arguments.
 
 # Table of Contents
-1. [Basic Example](https://github.com/lebrice/SimpleParsing/wiki/Basic-Example)
-2. [ML Example](https://github.com/lebrice/SimpleParsing/wiki/Example-Use-Case:-ML-Training-Script)
+1. [Basic Usage](#basic-usage)
+1. [Examples](https://github.com/lebrice/SimpleParsing/wiki/Basic-Examples)
+2. [Use-Case Example: ML Training Script](https://github.com/lebrice/SimpleParsing/wiki/Example-Use-Case:-ML-Training-Script)
 3. [Roadmap](https://github.com/lebrice/SimpleParsing/wiki/Roadmap)
 
-## Basic Usage:
+## Basic Usage: <a name="basic-usage"></a>
 ```python
 import argparse
 from dataclasses import dataclass
