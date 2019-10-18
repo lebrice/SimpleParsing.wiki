@@ -27,12 +27,11 @@ class Options(ParseableFromCommandLine):
     foo: int # Some required parameter named foo.
     bar: int = 10 # Some parameter named bar
     log_dir: str = "/logs"
-    """the logging directory to use. (This is an attribute docstring)"""
+    """ The logging directory to use. (This is an attribute docstring)"""
 
 @dataclass()
 class OtherOptions(ParseableFromCommandLine):
-    """Some other options, cleanly separated from the `Options` class
-    """
+    """ Some other options, cleanly separated from the `Options` class """
     #This parameter is very different.
     different_param: float = 0.05 # TODO: tune this parameter
 
