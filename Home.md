@@ -24,15 +24,18 @@ parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFo
 @dataclass()
 class Options(ParseableFromCommandLine):
     """ A class which groups related parameters. """
-    foo: int # Some required parameter named foo.
-    bar: int = 10 # Some parameter named bar
+    # Some required parameter named foo.
+    foo: int
+    # Some parameter named bar
+    bar: int = 10 
+    # The logging directory to use
+    # (this is an attribute docstring)
     log_dir: str = "/logs"
-    """ The logging directory to use. (This is an attribute docstring)"""
 
 @dataclass()
 class OtherOptions(ParseableFromCommandLine):
     """ Some other options, cleanly separated from the `Options` class """
-    #This parameter is very different.
+    # This parameter is very different.
     different_param: float = 0.05 # TODO: tune this parameter
 
 Options.add_arguments(parser)
