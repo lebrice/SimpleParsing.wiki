@@ -50,7 +50,15 @@ print(other_options)
 
 ```
 
-This script is called just like any other argparse script, but adds a lot of nice information that would otherwise have been tedious to write out by hand:
+This script is called just like any other argparse script:
+```console
+>>> python example.py --foo 123 --bar 2 --different_param 0.24
+Options(foo=123, bar=2, log_dir='/logs')
+OtherOptions(different_param=0.24)
+```
+
+However, we get a lot of nice information for free! For instance, passing the "--help" option displays relevant information for each argument:
+
 ```console
 >>> python example.py --help
 usage: example.py [-h] --foo FOO [--bar BAR] [--log_dir LOG_DIR]
@@ -80,12 +88,6 @@ Required arguments are enforced:
 usage: example.py [-h] --foo FOO [--bar BAR] [--log_dir LOG_DIR]
                   [--different_param DIFFERENT_PARAM]
 example.py: error: the following arguments are required: --foo
-```
-Passing values works as expected:
-```console
->>> python example.py --foo 123 --bar 2 --different_param 0.24
-Options(foo=123, bar=2, log_dir='/logs')
-OtherOptions(different_param=0.24)
 ```
 
 
