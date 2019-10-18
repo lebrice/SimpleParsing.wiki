@@ -13,6 +13,7 @@ When applied to a dataclass, this enables creating an instance of that class and
 2. [ML Example](https://github.com/lebrice/SimpleParsing/wiki/Example-Use-Case:-ML-Training-Script)
 3. [Roadmap](https://github.com/lebrice/SimpleParsing/wiki/Roadmap)
 
+## Basic Usage:
 ```python
 import argparse
 from dataclasses import dataclass
