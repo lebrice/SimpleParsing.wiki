@@ -11,7 +11,7 @@ When applied to a dataclass, this enables creating an instance of that class and
 # Table of Contents
 1. [Basic Usage](#basic-usage)
 1. [Examples](https://github.com/lebrice/SimpleParsing/wiki/Basic-Examples)
-2. [Example Use-Case: ML Training Script](https://github.com/lebrice/SimpleParsing/wiki/Example-Use-Case:-ML-Training-Script)
+2. [Example Use-Case: ML Training Script](https://github.com/lebrice/SimpleParsing/wiki/Example-Use-Case---ML-Training-Script)
 3. [Roadmap](https://github.com/lebrice/SimpleParsing/wiki/Roadmap)
 
 ## Basic Usage: <a name="basic-usage"></a>
