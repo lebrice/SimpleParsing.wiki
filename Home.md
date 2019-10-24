@@ -14,87 +14,137 @@ When applied to a dataclass, this enables creating an instance of that class and
 2. [Example Use-Case: ML Training Script](https://github.com/lebrice/SimpleParsing/wiki/Example-Use-Case---ML-Training-Script)
 3. [Roadmap](https://github.com/lebrice/SimpleParsing/wiki/Roadmap)
 
+## installation
+
+python version >= 3.7:
+```console
+pip install simple-parsing
+```
+python version == 3.6.X:
+```console
+pip install dataclasses simple-parsing
+```
+
 ## Basic Usage: <a name="basic-usage"></a>
+
+Instead of having to add every argument with `parser.add_argument(...)`, you can instead define group them into dataclasses, and all the arguments will be added for you!
+To start, simply create a `dataclass` to hold your arguments.
+Then, replace the usual `argparse.ArgumentParser` with `simple_parsing.ArgumentParser`, (a subclass of the regular `ArgumentParser`).
+
 ```python
-import argparse
-from dataclasses import dataclass
-from simple_parsing import ParseableFromCommandLine
+"""A basic example of how to use simple-parsing."""
+from dataclasses import dataclass, field, asdict
+from typing import List, Tuple
 
-parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+import simple_parsing
 
-@dataclass()
-class Options(ParseableFromCommandLine):
-    """ A class which groups related parameters. """
-    # Some required parameter named foo.
-    foo: int
-    # Some parameter named bar
-    bar: int = 10 
-    # The logging directory to use
-    # (this is an attribute docstring)
-    log_dir: str = "/logs"
+parser = simple_parsing.ArgumentParser()
 
-@dataclass()
-class OtherOptions(ParseableFromCommandLine):
-    """ Some other options, cleanly separated from the `Options` class """
-    # This parameter is very different.
-    different_param: float = 0.05 # TODO: tune this parameter
+@dataclass
+class Options:
+	""" A class which groups related parameters. """
 
-# add command-line arguments for each class
-Options.add_arguments(parser)
-OtherOptions.add_arguments(parser)
+	some_int: int              	# Some required int parameter
+	some_float: float = 1.23    # An optional float parameter
 
-# parse the provided command-line arguments as usual
+	name: str = "default"   	# The name of some important experiment
+
+	log_dir: str = "/logs" 		# an optional string parameter
+	flag: bool = False 			# Wether or not we do something
+
+	# This is a list of integers (empty by default)
+	some_integers: List[int] = field(default_factory=list)
+
+	# Converting the list items to the right type will be taken care of for you!
+	some_floats: List[float] = field(default_factory=list)
+
+# add the arguments
+parser.add_arguments(Options, "options")
+
+# parse the arguments from stdin
 args = parser.parse_args()
 
-# Create instances of the classes above from the parsed arguments:
-options = Options.from_args(args)
-other_options = OtherOptions.from_args(args)
+# retrieve the Options instance from the parsed args
+options: Options = args.options
 
 # Do whatever you want using the Options object here!
-# (...)
 print(options)
-print(other_options)
-
+```
+## Executing the script:
+This script is called just like any other argparse script, and the values are stored inside the object:
+```console
+$ python ./examples/basic_example.py --some_int 123 --flag true --some_integers 23 45 67
+Options(some_int=123, some_float=1.23, name='default', log_dir='/logs', flag=True, some_integers=[23, 45, 67], some_floats=[])
 ```
 
-This script is called just like any other argparse script, and the values are stored inside the objects:
+**However, we get a lot of nice information for free!**
+For instance, passing the "--help" option displays relevant information for each argument:
 ```console
->>> python example.py --foo 123 --bar 2 --different_param 0.24
-Options(foo=123, bar=2, log_dir='/logs')
-OtherOptions(different_param=0.24)
-```
-
-However, we get a lot of nice information for free! For instance, passing the "--help" option displays relevant information for each argument:
-
-```console
->>> python example.py --help
-usage: example.py [-h] --foo FOO [--bar BAR] [--log_dir LOG_DIR]
-                  [--different_param DIFFERENT_PARAM]
+$ python examples/basic_example.py --help
+usage: basic_example.py [-h] --some_int int [--some_float float] [--name str]
+                        [--log_dir str] [--flag [str2bool]]
+                        [--some_integers [int [int ...]]]
+                        [--some_floats [float [float ...]]]
 
 optional arguments:
   -h, --help            show this help message and exit
 
-Options:
+Options ['options']:
   A class which groups related parameters.
 
-  --foo FOO             Some required parameter named foo. (default: None)
-  --bar BAR             Some parameter named bar (default: 10)
-  --log_dir LOG_DIR     the logging directory to use. (This is an attribute
-                        docstring) (default: /logs)
-
-OtherOptions:
-  Some other options, cleanly separated from the `Options` class
-
-  --different_param DIFFERENT_PARAM
-                        This parameter is very different. (default: 0.05)
+  --some_int int        Some required int parameter (default: None)
+  --some_float float    An optional float parameter (default: 1.23)
+  --name str            The name of some important experiment (default:
+                        default)
+  --log_dir str         an optional string parameter (default: /logs)
+  --flag [str2bool]     Wether or not we do something (default: False)
+  --some_integers [int [int ...]]
+                        This is a list of integers (empty by default)
+                        (default: [])
+  --some_floats [float [float ...]]
+                        Converting the list items to the right type will be
+                        taken care of for you! (default: [])
 ```
 
-Required arguments are enforced:
+### Easily convert to/from a dictionary:
+```python
+
+# convert the dataclass to a dict
+from dataclasses import asdict
+options_dict = asdict(options)
+
+# create an instance from a dict
+options_ = Options(**options_dict)
+assert options == options_
+
+```
+You can then use whichever library you like (`yaml`, `json`, etc.) and save the dict to a file: 
+```python
+import json
+with open(options.name + ".json", "w") as f:
+  json.dump(options_dict, f, indent=1)
+```
 ```console
->>> python example.py --bar 1234
-usage: example.py [-h] --foo FOO [--bar BAR] [--log_dir LOG_DIR]
-                  [--different_param DIFFERENT_PARAM]
-example.py: error: the following arguments are required: --foo
+$ cat default.json
+{
+ "some_int": 123,
+ "some_float": 1.23,
+ "name": "default",
+ "log_dir": "/logs",
+ "flag": true,
+ "some_integers": [
+  23,
+  45,
+  67
+ ],
+ "some_floats": []
+}
 ```
-
-
+Loading from a dictionary or JSON file:
+```python
+with open("default.json") as f:
+  params = json.load(f)
+  default_options = Options(**params)
+  assert options == default_options
+  print(default_options)
+```

@@ -2,11 +2,10 @@
 ## Basic Example: Parsing arguments
 Suppose you have the following script "example.py"
 ```python
-import argparse
 from dataclasses import dataclass
-from simple_parsing import ParseableFromCommandLine
+from simple_parsing import ArgumentParser
 
-parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+parser = ArgumentParser()
 
 @dataclass()
 class Options(ParseableFromCommandLine):
@@ -23,55 +22,17 @@ class OtherOptions(ParseableFromCommandLine):
     #This parameter is very different.
     different_param: float = 0.05 # TODO: tune this parameter
 
-Options.add_arguments(parser)
-OtherOptions.add_arguments(parser)
+parser.add_arguments(Options, "options")
+parser.add_arguments(OtherOptions, "other_options")
 
 args = parser.parse_args()
 
-options = Options.from_args(args)
-other_options = OtherOptions.from_args(args)
+options = args.options
+other_options = args.other_options
 
 # Do whatever you want using the Options object here!
 # (...)
 print(options)
 print(other_options)
 
-```
-
-This script is called just like any other argparse script, but adds a lot of nice information that would otherwise have been tedious to write out by hand:
-```console
->>> python example.py --help
-usage: example.py [-h] --foo FOO [--bar BAR] [--log_dir LOG_DIR]
-                  [--different_param DIFFERENT_PARAM]
-
-optional arguments:
-  -h, --help            show this help message and exit
-
-Options:
-  A class which groups related parameters.
-
-  --foo FOO             Some required parameter named foo. (default: None)
-  --bar BAR             Some parameter named bar (default: 10)
-  --log_dir LOG_DIR     the logging directory to use. (This is an attribute
-                        docstring) (default: /logs)
-
-OtherOptions:
-  Some other options, cleanly separated from the `Options` class
-
-  --different_param DIFFERENT_PARAM
-                        This parameter is very different. (default: 0.05)
-```
-
-Required arguments are enforced:
-```console
->>> python example.py --bar 1234
-usage: example.py [-h] --foo FOO [--bar BAR] [--log_dir LOG_DIR]
-                  [--different_param DIFFERENT_PARAM]
-example.py: error: the following arguments are required: --foo
-```
-Passing values works as expected:
-```console
->>> python example.py --foo 123 --bar 2 --different_param 0.24
-Options(foo=123, bar=2, log_dir='/logs')
-OtherOptions(different_param=0.24)
 ```

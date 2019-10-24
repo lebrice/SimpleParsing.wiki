@@ -11,21 +11,23 @@ class BlockConfig(ParseableFromCommandLine):
     kernel_size: int = 3
     num_filters: int = 64
 
-parser = argparse.ArgumentParser()
+parser = simple_parsing.ArgumentParser()
 
-BlockConfig.add_arguments(parser, multiple=True)
+num_layers = 3
+for i in range(num_layers):
+    parser.add_arguments(BlockConfig, dest=f"block_{i}")
 
 args = parser.parse_args("--num_layers 15 20 25 --kernel_size 5".split())
 
 # get the settings for all three blocks.
-block_configs = BlockConfig.from_args_multiple(args, 3)
-print(block_configs)
-## >>> prints:
-# [
-#     BlockConfig(num_layers=15, kernel_size=5, num_filters=64),
-#     BlockConfig(num_layers=20, kernel_size=5, num_filters=64),
-#     BlockConfig(num_layers=25, kernel_size=5, num_filters=64)
-# ]
+block_0 = args.block_0
+block_1 = args.block_1
+block_2 = args.block_2
+print([block_0, block_1, block_2], sep="\n")
+## 
+# BlockConfig(num_layers=15, kernel_size=5, num_filters=64)
+# BlockConfig(num_layers=20, kernel_size=5, num_filters=64)
+# BlockConfig(num_layers=25, kernel_size=5, num_filters=64)
 ```
 As can be seen in the example above, a value can be specified either for each instance, or a single value for all instances, or none, in which case the default value is used.
 
